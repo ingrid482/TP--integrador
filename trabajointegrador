@@ -1,0 +1,50 @@
+def registrar_visitas():
+    visitas = []  # Lista para almacenar las visitas
+    for i in range(3):  # Se registran al menos 3 estudiantes
+        nombre = input("Ingrese el nombre del estudiante: ")
+        curso = input("Ingrese el curso del estudiante: ")
+        motivo = input("Ingrese el motivo de la visita: ")
+        
+        # Crear un diccionario para almacenar los datos del estudiante
+        visita = {
+            'nombre': nombre,
+            'curso': curso,
+            'motivo': motivo
+        }
+        
+        # Agregar la visita a la lista
+        visitas.append(visita)
+    
+    return visitas
+
+def contar_visitas_por_curso(visitas):
+    conteo_cursos = {}
+    for visita in visitas:
+        curso = visita['curso']
+        if curso in conteo_cursos:
+            conteo_cursos[curso] += 1
+        else:
+            conteo_cursos[curso] = 1
+    return conteo_cursos
+
+def mostrar_datos(visitas):
+    print("\nLista completa de visitas:")
+    for visita in visitas:
+        print(f"Nombre: {visita['nombre']}, Curso: {visita['curso']}, Motivo: {visita['motivo']}")
+    
+    # Contar visitas por curso
+    conteo_cursos = contar_visitas_por_curso(visitas)
+    print("\nCantidad de visitas por curso:")
+    for curso, cantidad in conteo_cursos.items():
+        print(f"Curso {curso}: {cantidad} visita(s)")
+    
+    # Nombre del primer estudiante registrado
+    if visitas:
+        print(f"\nEl primer estudiante registrado es: {visitas[0]['nombre']}")
+
+def main():
+    visitas = registrar_visitas()
+    mostrar_datos(visitas)
+
+if __name__ == "__main__":
+    main()
